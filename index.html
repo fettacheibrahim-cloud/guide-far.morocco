@@ -130,5 +130,33 @@ document.getElementById('lang').onclick=()=>setLang(lang==='ar'?'fr':'ar');
 let saved='ar';try{saved=localStorage.getItem('lang')||'ar'}catch(e){}
 setLang(saved);
 </script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap');
+:root{--red:#8e1b1f;--green:#0f5c43;--gold:#c9a24a;--cream:#f7f0e1;
+--zellige:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23c9a24a' stroke-width='1'%3E%3Cpath d='M16 16h24v24H16zM28 11l17 17-17 17-17-17zM0 28h11M45 28h11M28 0v11M28 45v11'/%3E%3C/svg%3E")}
+body{background:var(--cream) var(--zellige);background-blend-mode:soft-light;font-family:Amiri,Georgia,serif;font-size:1.08rem;color:#2b1d14}
+header{background:var(--zellige),linear-gradient(160deg,#a3242a,#5e0f14);background-blend-mode:soft-light;text-align:center;padding:18px 16px 28px;border-bottom:5px double var(--gold)}
+header h1{font-family:'Reem Kufi',Amiri,serif;font-size:1.5rem;color:#ffe8ad;clear:both;padding-top:8px}
+header h1::before{content:"۞";display:block;font-size:2rem;color:var(--gold)}
+nav{background:var(--green);border-bottom:3px solid var(--gold);z-index:2}
+nav button{color:#f3e7c4;font-family:'Reem Kufi',Amiri,serif}
+nav button[aria-selected=true]{background:var(--cream);color:var(--green);border-color:var(--red);border-radius:22px 22px 0 0;margin-top:5px}
+.card{background:#fffaf0;border:2px solid var(--gold);border-radius:44px 44px 14px 14px;padding:22px 16px 16px;box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px #e4cf93,0 6px 16px #5e0f1422}
+h2{font-family:'Reem Kufi',Amiri,serif;color:var(--red);text-align:center;font-size:1.2rem}
+h2::after{content:"◆ ✦ ◆";display:block;color:var(--gold);font-size:.7rem;letter-spacing:4px}
+.warn{background:#fdf0cc;border-radius:14px}
+a{color:var(--green);font-weight:700}
+.opt{border:1.5px solid var(--gold);border-radius:30px;text-align:center;color:inherit}
+.opt.ok{background:#d6eedd;border-color:var(--green)}.opt.no{background:#f8d7d5;border-color:var(--red)}
+.main{display:block;margin:12px auto 0;background:var(--green);border:2px solid var(--gold);border-radius:30px;padding:10px 30px}
+#lang{background:transparent;color:#ffe8ad;border:1.5px solid var(--gold);border-radius:30px}
+input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;vertical-align:middle}
+</style>
+<script>
+document.querySelector('header h1').insertAdjacentHTML('beforebegin',`<svg id="flag" viewBox="0 0 90 60" width="90" height="60" role="img" aria-label="العلم المغربي" style="display:block;margin:0 auto;border:2px solid #c9a24a;border-radius:6px"><rect width="90" height="60" fill="#c1272d"/><path d="M45 15L53.8 42.1L30.7 25.4H59.3L36.2 42.1Z" fill="none" stroke="#006233" stroke-width="2.5"/></svg>`);
+document.getElementById('info').insertAdjacentHTML('afterbegin',`<div class="card"><h2 data-fr="Carte du Maroc">خريطة المغرب</h2><svg viewBox="-20 0 465 435" width="100%" role="img" aria-label="خريطة المغرب" style="direction:ltr;font:13px sans-serif"><path d="M283.2 16.2 L294.0 13.5 L297.6 23.0 L328.8 31.0 L351.6 28.3 L369.6 35.1 L380.4 45.9 L381.6 72.9 L393.6 116.1 L352.8 116.1 L333.6 148.5 L316.8 159.3 L295.2 175.5 L266.4 183.6 L240.0 189.0 L214.3 207.9 L214.3 280.8 L134.4 280.8 L134.4 349.6 L110.4 364.5 L108.0 388.8 L110.4 406.9 L15.6 406.9 L13.2 421.2 L14.4 405.0 L26.4 383.4 L39.6 342.9 L62.4 315.9 L74.4 276.8 L100.8 249.8 L112.8 228.1 L156.0 213.3 L177.6 189.0 L190.8 162.0 L186.0 145.8 L187.2 132.3 L200.4 110.7 L218.4 85.0 L240.0 75.6 L258.0 63.5 L272.4 32.4 L279.6 17.5Z" fill="#c1272d" stroke="#c9a24a" stroke-width="3" stroke-linejoin="round"/><g fill="#2b1d14" style="paint-order:stroke;stroke:#fffaf0;stroke-width:3px"><circle cx="283.2" cy="16.2" r="3.5" fill="#fff"/><text x="276.2" y="20.2" text-anchor="end" data-fr="Tanger">طنجة</text><circle cx="258.0" cy="64.3" r="3.5" fill="#fff"/><text x="251.0" y="68.3" text-anchor="end" data-fr="Rabat">الرباط</text><circle cx="240.0" cy="76.4" r="3.5" fill="#fff"/><text x="233.0" y="80.4" text-anchor="end" data-fr="Casablanca">الدار البيضاء</text><circle cx="376.8" cy="46.4" r="3.5" fill="#fff"/><text x="383.8" y="50.4" text-anchor="start" data-fr="Oujda">وجدة</text><circle cx="230.4" cy="128.8" r="3.5" fill="#fff"/><text x="237.4" y="132.8" text-anchor="start" data-fr="Marrakech">مراكش</text><circle cx="192.0" cy="161.5" r="3.5" fill="#fff"/><text x="199.0" y="165.5" text-anchor="start" data-fr="Agadir">أكادير</text><circle cx="105.6" cy="249.8" r="3.5" fill="#fff"/><text x="112.6" y="253.8" text-anchor="start" data-fr="Laâyoune">العيون</text><circle cx="40.1" cy="342.9" r="3.5" fill="#fff"/><text x="47.1" y="346.9" text-anchor="start" data-fr="Dakhla">الداخلة</text></g></svg><p data-fr="Carte simplifiée, à titre illustratif.">خريطة مبسطة للتوضيح.</p></div>`);
+setLang(lang);
+</script>
+<style>header h1::before{content:none}header h1{clear:none;margin-top:10px}#info circle{stroke:#0f5c43;stroke-width:2}</style>
 </body>
 </html>
